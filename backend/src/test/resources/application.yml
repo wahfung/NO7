@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: super-data-test
+
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+
+  security:
+    user:
+      name: admin
+      password: admin
+
+jwt:
+  secret: testSecretKeyForJwtTokenProviderTestPurposeOnly12345678901234567890
+  expiration: 3600000
+  refresh-expiration: 604800000
+
+logging:
+  level:
+    com.superdata: DEBUG
