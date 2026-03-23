@@ -52,6 +52,8 @@ export const useAuthStore = defineStore('auth', () => {
       if (token.value) {
         await logoutApi()
       }
+    } catch {
+      // 忽略 API 调用错误，继续清理本地状态
     } finally {
       token.value = ''
       refreshToken.value = ''
